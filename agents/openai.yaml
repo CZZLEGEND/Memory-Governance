@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memory Governance"
+  short_description: "主动审计与治理用户记忆，防止污染导致越用越傻"
+  default_prompt: "Use $memory-governance to proactively audit my saved memories, detect outdated, contradictory, over-generalized, or sycophantic entries, and recommend retain, revise, restrict, or forget actions for my approval."
