@@ -71,6 +71,8 @@ Memory-Governance/
 ├── README.en.md                  # English README (this file)
 ├── agents/
 │   └── openai.yaml               # UI metadata and default prompt
+├── commands/
+│   └── memory-governance.md      # Thin slash-command wrapper (copy to client commands dir)
 └── references/
     ├── pollution-patterns.md     # Pollution types, signals, disposal rules
     ├── audit-prompt.md           # Proactive audit prompt framework (ready to use/crop)
@@ -81,6 +83,15 @@ Memory-Governance/
 ## 🚀 Quick Start
 
 Governance runs through the model following `SKILL.md` and the references — no extra script dependency. Invoke the skill directly, or paste the prompt from [`references/audit-prompt.md`](references/audit-prompt.md) into any assistant that supports memory.
+
+## 🔌 Direct Invocation (Install)
+
+This repository is a prompt-only Agent Skill (`SKILL.md` + `references/`, zero code dependency), so clients that support Agent Skills can invoke it directly:
+
+- **OpenAI Codex / ChatGPT**: use the entry in `agents/openai.yaml`; invoke directly as `$memory-governance`.
+- **Claude Code**: place the repository at `~/.claude/skills/memory-governance/` (or `.claude/skills/memory-governance/` in a project); it triggers from the `description` or can be named explicitly. For a fixed slash command, copy `commands/memory-governance.md` to `~/.claude/commands/` and call `/memory-governance audit my memories`.
+- **Cursor / other Agent Skills clients**: put the repository in the client's skills directory; clients that only support custom commands can use `commands/memory-governance.md` as a thin wrapper.
+- **When the host has no memory read/write tools**: paste the prompt from [`references/audit-prompt.md`](references/audit-prompt.md) into any assistant — the audit still works.
 
 ## ❓ FAQ
 

@@ -71,6 +71,8 @@ Memory-Governance/
 ├── README.en.md                  # English README
 ├── agents/
 │   └── openai.yaml               # UI 元数据与默认提示词
+├── commands/
+│   └── memory-governance.md      # 斜杠命令薄包装（复制到客户端 commands 目录）
 └── references/
     ├── pollution-patterns.md     # 污染类型、识别信号与处置定义
     ├── audit-prompt.md           # 主动审计提示词框架（可直接使用/裁剪）
@@ -81,6 +83,15 @@ Memory-Governance/
 ## 🚀 使用（Quick Start）
 
 审计与治理主要靠模型按 `SKILL.md` 与参考文件执行，无额外脚本依赖。直接让 Agent 使用本 skill，或把 [`references/audit-prompt.md`](references/audit-prompt.md) 中的提示词粘贴给任意支持记忆的助手。
+
+## 🔌 直接调用（接入 Agent）
+
+本仓库是纯提示词型 Agent Skill（`SKILL.md` + `references/`，零代码依赖），支持 Agent Skills 的客户端可直接调用：
+
+- **OpenAI Codex / ChatGPT**：使用 `agents/openai.yaml` 的默认入口，直接 `$memory-governance` 调用。
+- **Claude Code**：将整个仓库放到 `~/.claude/skills/memory-governance/`（或项目内 `.claude/skills/memory-governance/`），按 `description` 自动触发或明确点名；想要固定斜杠命令，把 `commands/memory-governance.md` 复制到 `~/.claude/commands/`，之后用 `/memory-governance 审计我的记忆` 直接调用。
+- **Cursor / 其他支持 Agent Skills 的客户端**：将仓库放进对应的 skills 目录即可；只支持自定义命令的客户端可用 `commands/memory-governance.md` 做薄包装。
+- **宿主没有记忆读写能力时**：直接把 [`references/audit-prompt.md`](references/audit-prompt.md) 的提示词粘贴给任意助手，同样可以执行审计。
 
 ## ❓ FAQ
 
